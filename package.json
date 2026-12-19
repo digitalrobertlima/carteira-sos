@@ -1,0 +1,27 @@
+{
+  "name": "carteira-sos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Carteira de emergência em um único arquivo HTML, feita para funcionar sem internet.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.1",
+    "@noble/hashes": "2.5.1",
+    "@scure/base": "2.5.1",
+    "@scure/bip32": "2.5.0",
+    "@scure/bip39": "2.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "overrides": {
+    "@noble/curves": "2.5.1",
+    "@noble/hashes": "2.5.1",
+    "@scure/base": "2.5.1"
+  }
+}

@@ -1,0 +1,45 @@
+:root{--tinta:#1d1b2e;--suave:#5b5873;--fundo:#f7f6fb;--cartao:#fff;--borda:#dedbea;--acento:#4b3fb5;--bom:#e6f4ea;--bom-t:#1e5b33;--alerta:#fff4e0;--alerta-t:#7a4b00;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fundo)}
+@media (prefers-color-scheme:dark){:root{--tinta:#ecebf5;--suave:#a9a6c2;--fundo:#14131c;--cartao:#1e1c2a;--borda:#34314a;--acento:#a99cff;--bom:#163522;--bom-t:#9fe0b4;--alerta:#3a2a0e;--alerta-t:#ffd48a}}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.5}
+header{padding:1.5rem 1rem 1rem;text-align:center;background:linear-gradient(120deg,#f6d5f7 0%,#d7e8ff 35%,#dcf7ec 65%,#fff3d6 100%);color:#1d1b2e}
+header h1{margin:0;font-size:1.9rem;letter-spacing:.02em}
+header p{margin:.3rem 0}
+.selo{font-size:.9rem;opacity:.85}
+.faixa{background:var(--alerta);color:var(--alerta-t);padding:.75rem 1rem;text-align:center;border-bottom:1px solid var(--borda)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.8rem;border-bottom:1px solid var(--borda)}
+nav button{border-radius:999px}
+nav button[aria-selected=true]{background:var(--acento);color:#fff;border-color:var(--acento)}
+main{max-width:860px;margin:0 auto;padding:1rem}
+h2{margin-top:.5rem}
+label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+label.linha{font-weight:400;display:flex;gap:.5rem;align-items:baseline}
+textarea,input,select{width:100%;font:inherit;padding:.6rem;border:1px solid var(--borda);border-radius:.5rem;background:var(--cartao);color:var(--tinta)}
+input[type=checkbox],input[type=radio]{width:auto}
+input[type=number]{max-width:8rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace}
+fieldset{border:1px solid var(--borda);border-radius:.5rem;margin:1rem 0}
+button{font:inherit;padding:.55rem 1rem;border-radius:.5rem;border:1px solid var(--borda);background:var(--cartao);color:var(--tinta);cursor:pointer}
+button.principal{background:var(--acento);color:#fff;border-color:var(--acento);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.mini{padding:.1rem .5rem;font-size:.8rem}
+.retorno{border-radius:.5rem;padding:0 .9rem;margin:.5rem 0}
+.retorno:not(:empty){padding:.6rem .9rem}
+.bom{background:var(--bom);color:var(--bom-t)}
+.alerta{background:var(--alerta);color:var(--alerta-t)}
+.avisos{color:var(--alerta-t)}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:.75rem;padding:.8rem 1rem;margin:.8rem 0}
+.destaque{text-align:center}
+.digital{font:700 2rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;margin:.2rem 0}
+.etiqueta{font-size:.75rem;font-weight:400;margin-left:.6rem;padding:.1rem .5rem;border-radius:999px;background:var(--fundo);border:1px solid var(--borda)}
+.enderecos{padding-left:1.6rem}
+.enderecos li{margin:.35rem 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;word-break:break-all}
+.quebra{display:inline-block;max-width:100%}
+.caminho{display:block;font-size:.75rem;color:var(--suave)}
+.pequeno{font-size:.88rem;color:var(--suave)}
+.grade{columns:3 9rem;font:600 1.1rem ui-monospace,Menlo,Consolas,monospace;padding-left:2.2rem}
+.grade li{margin:.25rem 0;break-inside:avoid}
+.licencas{white-space:pre-wrap;font-size:.75rem}
+.fora{position:fixed;left:-9999px}
+@media print{nav,header .selo,.faixa,button{display:none}}

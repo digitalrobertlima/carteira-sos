@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteira SOS</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header>
+  <h1>Carteira SOS</h1>
+  <p>Versão <span id="versao"></span> · só leitura · feita para funcionar <strong>sem internet</strong></p>
+  <p class="selo">🔒 Esta página foi construída para não conseguir acessar a internet. Nada do que você digita sai daqui e nada fica salvo.</p>
+</header>
+
+<div id="aviso-rede" class="faixa" hidden>
+  ⚠ Este aparelho parece estar <strong>conectado à internet</strong>. Para digitar palavras <strong>de verdade</strong>,
+  desconecte antes (modo avião, desligue o Wi-Fi ou tire o cabo). Para testar com frases de exemplo, tudo bem.
+</div>
+
+<nav role="tablist">
+  <button data-aba="aba-abrir" aria-selected="true">1. Abrir minhas palavras</button>
+  <button data-aba="aba-conferir" aria-selected="false">2. Conferir um endereço</button>
+  <button data-aba="aba-criar" aria-selected="false">3. Criar frase nova</button>
+  <button data-aba="aba-ajuda" aria-selected="false">Ajuda para quem vai recuperar</button>
+  <button data-aba="aba-sobre" aria-selected="false">Sobre</button>
+</nav>
+
+<main>
+<section id="aba-abrir" class="painel">
+  <h2>Abrir minhas palavras</h2>
+  <p>Digite a frase de recuperação (12 ou 24 palavras, em português ou inglês). Pode digitar com os números do papel, com ou sem acento:
+    a página entende. Se não conseguir ler uma palavra, as <strong>4 primeiras letras</strong> bastam.</p>
+  <label for="frase">Palavras</label>
+  <textarea id="frase" rows="5" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+    placeholder="1. palavra  2. palavra  3. palavra ..."></textarea>
+  <div id="retorno-frase" class="retorno" aria-live="polite"></div>
+
+  <p><label class="linha"><input type="checkbox" id="tem-senha"> Esta frase tem <strong>senha extra</strong> (também chamada de "passphrase" ou "25ª palavra")</label></p>
+  <div id="bloco-senha" hidden>
+    <label for="senha">Senha extra</label>
+    <input id="senha" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <label class="linha"><input type="checkbox" id="ver-senha"> Mostrar a senha extra</label>
+    <p class="pequeno">Digite <strong>exatamente</strong> como está anotada: maiúsculas, minúsculas, espaços e acentos contam.
+      Uma letra diferente abre <strong>outra carteira, vazia</strong>, sem mostrar erro.</p>
+    <ul id="avisos-senha" class="avisos"></ul>
+  </div>
+
+  <fieldset>
+    <legend>Rede Bitcoin</legend>
+    <label class="linha"><input type="radio" name="rede" value="principal" checked> Bitcoin de verdade</label>
+    <label class="linha"><input type="radio" name="rede" value="teste"> Rede de teste (moedas sem valor)</label>
+  </fieldset>
+  <details>
+    <summary>Opções avançadas</summary>
+    <label for="conta">Número da conta</label> <input id="conta" type="number" min="0" max="100" value="0">
+    <label for="quantidade">Endereços por tipo</label> <input id="quantidade" type="number" min="1" max="50" value="5">
+  </details>
+  <p><button id="abrir" class="principal" type="button" disabled>Mostrar endereços</button>
+     <button id="limpar" type="button">Limpar tudo</button></p>
+  <div id="resultado" aria-live="polite"></div>
+</section>
+
+<section id="aba-conferir" class="painel" hidden>
+  <h2>Conferir um endereço</h2>
+  <p>Cole um endereço que você <strong>sabe</strong> que é do dono (de um papel, de um extrato, de uma mensagem antiga).
+    A página procura esse endereço dentro das palavras digitadas na aba 1, em todos os tipos e contas comuns.
+    Serve para confirmar que as palavras e a senha extra estão certas.</p>
+  <label for="alvo">Endereço conhecido</label>
+  <input id="alvo" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="bc1q... ou 0x...">
+  <p><button id="procurar" class="principal" type="button">Procurar</button></p>
+  <div id="resultado-procura" aria-live="polite"></div>
+</section>
+
+<section id="aba-criar" class="painel" hidden>
+  <h2>Criar frase nova</h2>
+  <p>Para quem precisa de uma carteira própria (por exemplo, para receber o que foi herdado). A frase é sorteada aqui mesmo,
+    com o gerador aleatório seguro do aparelho.</p>
+  <label for="idioma-novo">Idioma</label>
+  <select id="idioma-novo"><option value="pt">Português</option><option value="en">Inglês (aceito por mais carteiras)</option></select>
+  <label for="tamanho-novo">Tamanho</label>
+  <select id="tamanho-novo"><option value="24">24 palavras</option><option value="12">12 palavras</option></select>
+  <p><button id="gerar" class="principal" type="button">Sortear frase</button> <button id="apagar-nova" type="button">Apagar da tela</button></p>
+  <div id="frase-nova"></div>
+</section>
+
+<section id="aba-ajuda" class="painel" hidden>
+  <h2>Ajuda para quem vai recuperar</h2>
+  <div class="cartao">
+    <h3>Antes de tudo: calma e segredo</h3>
+    <ul>
+      <li><strong>Quem tem as palavras tem o dinheiro.</strong> Não mostre, não fotografe, não digite em sites nem em aplicativos de mensagem.</li>
+      <li><strong>Ninguém de verdade vai pedir as palavras.</strong> Nem banco, nem "suporte", nem corretora, nem "especialista". Quem pede é golpista.</li>
+      <li><strong>Não existe pressa.</strong> O dinheiro fica parado e seguro na blockchain enquanto você aprende. Golpistas inventam urgência.</li>
+    </ul>
+  </div>
+  <div class="cartao">
+    <h3>Passo a passo</h3>
+    <ol>
+      <li>Use um computador. Copie este arquivo para ele (pendrive, por exemplo).</li>
+      <li><strong>Desconecte a internet</strong> (modo avião, Wi-Fi desligado ou cabo tirado).</li>
+      <li>Abra este arquivo no navegador (clique duas vezes nele).</li>
+      <li>Na aba <strong>1</strong>, digite as palavras na ordem. Se houver senha extra, marque a caixa e digite exatamente como está anotada.</li>
+      <li>Compare a <strong>impressão digital</strong> (8 letras e números) com a que o dono anotou, se ele anotou. Igual = tudo certo.</li>
+      <li>Se o dono anotou algum endereço, use a aba <strong>2</strong> para conferir que ele pertence a estas palavras.</li>
+      <li>Anote os endereços que aparecem. Depois, <strong>com a internet ligada e sem digitar as palavras</strong>, consulte o saldo
+        desses endereços num explorador público (para Bitcoin, por exemplo mempool.space; para BRLS na Polygon, polygonscan.com).</li>
+      <li>Clique em <strong>Limpar tudo</strong> e feche a página.</li>
+    </ol>
+  </div>
+  <div class="cartao">
+    <h3>E para mover o dinheiro?</h3>
+    <p>Esta versão 0 só <strong>mostra</strong> endereços; ela não envia nada. Para mover, procure a ajuda de uma pessoa de confiança que
+      entenda de Bitcoin, nunca de um desconhecido. As palavras funcionam em carteiras conhecidas que seguem o padrão BIP-39
+      (atenção: muitas carteiras de Bitcoin só aceitam palavras <strong>em inglês</strong>).</p>
+  </div>
+  <div class="cartao">
+    <h3>A carteira aparece vazia?</h3>
+    <ul>
+      <li>Confira a <strong>senha extra</strong>: uma letra diferente abre outra carteira, vazia, sem dar erro.</li>
+      <li>Confira se olhou <strong>todos os tipos</strong> de endereço (Taproot, SegWit, Legado) e as duas formas de Polygon/EVM.</li>
+      <li>Em "Opções avançadas", tente a conta 1, 2... Algumas carteiras usam mais de uma conta.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="aba-sobre" class="painel" hidden>
+  <h2>Sobre</h2>
+  <p>A Carteira SOS é um arquivo HTML único, de código aberto, para ver os endereços de uma frase de recuperação de Bitcoin e de
+    redes EVM (Polygon, onde fica o BRLS) sem depender de nenhum aplicativo, site ou servidor. Ela segue os padrões abertos BIP-39, BIP-32,
+    BIP-44, BIP-49, BIP-84 e BIP-86.</p>
+  <p>Código: github.com/digitalrobertlima/carteira-sos. Confira se a impressão SHA-256 deste arquivo é a mesma publicada lá.</p>
+  <details>
+    <summary>Licenças</summary>
+    <pre class="licencas">{{LICENCAS}}</pre>
+  </details>
+</section>
+</main>
+<script>{{JS}}</script>
+</body>
+</html>
